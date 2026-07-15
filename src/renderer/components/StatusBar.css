@@ -1,0 +1,112 @@
+.status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 26, 26, 0.9) 100%);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-top: 1px solid rgba(0, 255, 170, 0.4);
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(0, 255, 170, 0.1);
+}
+
+.status-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 255, 170, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.4);
+}
+
+.status-dot.active {
+  background: #00ffaa;
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.9), 0 0 40px rgba(0, 255, 170, 0.5);
+  animation: status-energy 2s ease-in-out infinite;
+}
+
+@keyframes status-energy {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.9), 0 0 40px rgba(0, 255, 170, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 170, 1), 0 0 60px rgba(0, 255, 170, 0.7);
+    transform: scale(1.2);
+  }
+}
+
+.status-text {
+  color: rgba(0, 255, 170, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.6);
+}
+
+.status-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-label {
+  color: rgba(0, 255, 170, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.progress-value {
+  color: #00ffaa;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.8);
+  min-width: 50px;
+  text-align: right;
+}
+
+.status-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(0, 255, 170, 0.8);
+  font-weight: 600;
+}
+
+.status-brand span:first-child {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00ffaa, #00cc88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-separator {
+  color: rgba(0, 255, 170, 0.5);
+  font-weight: 700;
+}
+
+.status-brand span:last-child {
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
